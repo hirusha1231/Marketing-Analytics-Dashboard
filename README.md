@@ -1,14 +1,16 @@
 # 📊 Marketing Analytics Dashboard
 
-### Turning Customer Data into Actionable Marketing Insights
+<p align="center">
+  <strong>Turning Customer Data into Actionable Marketing Insights</strong>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-blue?logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Analytics-Marketing-orange](https://img.shields.io/badge/Analytics-Marketing-orange)" />
-&#x20; \<img src="[https://img.shields.io/badge/Dashboard-Interactive-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Dashboard-Interactive-FF4B4B?logo=streamlit\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Machine%20Learning-Customer%20Segmentation-purple](https://img.shields.io/badge/Machine%20Learning-Customer%20Segmentation-purple)" />
-&#x20; \<img src="[https://img.shields.io/badge/Project-Completed-success](https://img.shields.io/badge/Project-Completed-success)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Analytics-Marketing-orange" alt="Marketing Analytics">
+  <img src="https://img.shields.io/badge/Dashboard-Interactive-FF4B4B?logo=streamlit&logoColor=white" alt="Interactive Dashboard">
+  <img src="https://img.shields.io/badge/Machine%20Learning-Customer%20Segmentation-purple" alt="Customer Segmentation">
+  <img src="https://img.shields.io/badge/Project-Completed-success" alt="Project Completed">
+</p>
 
 ---
 
@@ -20,7 +22,7 @@ Using the **iFood Customer Personality Analysis Dataset**, this project explores
 
 Through data engineering, exploratory data analysis, KPI modelling, customer segmentation, and interactive visualization, the project provides a comprehensive view of customer behaviour and marketing performance.
 
-The dashboard enables businesses to understand their customers better, evaluate marketing strategies, identify valuable customer segments, and make data-driven marketing decisions.
+**The main objective is to understand customer behaviour, evaluate marketing strategies, and support data-driven business decisions.**
 
 ## 🎯 Project Objectives
 
@@ -40,35 +42,32 @@ The dashboard enables businesses to understand their customers better, evaluate 
 
 The dataset contains customer-level information covering demographics, household characteristics, purchasing behaviour, product spending, marketing campaign responses, and customer engagement.
 
-| Dataset Information | Details                          |
-| ------------------- | -------------------------------- |
-| Total Records       | 2,205 customers                  |
-| Total Features      | 39                               |
-| Data Type           | Structured tabular data          |
-| Analysis Level      | Customer-level                   |
-| Primary Focus       | Marketing and Customer Analytics |
+| Dataset Information | Details |
+|---|---|
+| Total Records | 2,205 customers |
+| Total Features | 39 |
+| Data Type | Structured Tabular Data |
+| Analysis Level | Customer-Level |
+| Primary Focus | Marketing and Customer Analytics |
 
 ### Feature Categories
 
-| Category             | Features                                                     |
-| -------------------- | ------------------------------------------------------------ |
-| Demographics         | Age, Income, Marital Status, Education Level                 |
-| Household            | Kidhome, Teenhome                                            |
-| Product Spending     | Wines, Fruits, Meat, Fish, Sweets, Gold                      |
-| Purchasing Behaviour | Deals, Web, Catalog, Store Purchases                         |
-| Customer Engagement  | Web Visits, Recency                                          |
-| Campaign Performance | AcceptedCmp1–AcceptedCmp5, Response                          |
-| Customer Feedback    | Complain                                                     |
-| Engineered Features  | Customer_Days, MntTotal, MntRegularProds, AcceptedCmpOverall |
-
-The dataset also includes encoded demographic variables for marital status and education level.
+| Category | Features |
+|---|---|
+| Demographics | Age, Income, Marital Status, Education Level |
+| Household | Kidhome, Teenhome |
+| Product Spending | Wines, Fruits, Meat, Fish, Sweets, Gold |
+| Purchasing Behaviour | Deals, Web, Catalog, Store Purchases |
+| Customer Engagement | Web Visits, Recency |
+| Campaign Performance | AcceptedCmp1–AcceptedCmp5, Response |
+| Customer Feedback | Complain |
+| Engineered Features | Customer_Days, MntTotal, MntRegularProds, AcceptedCmpOverall |
 
 ## ⚙️ Project Workflow
 
 The project follows a structured analytics pipeline, from raw data preparation to business insight generation.
 
 1. **Data Engineering & Preprocessing**
-
    - Handled missing values and duplicate records.
    - Identified and addressed invalid and negative values.
    - Removed zero-variance features.
@@ -77,7 +76,6 @@ The project follows a structured analytics pipeline, from raw data preparation t
    - Prepared the cleaned dataset for analysis.
 
 2. **Exploratory Data Analysis & KPI Modelling**
-
    - Explored demographic and customer spending distributions.
    - Analyzed product category revenue contributions.
    - Evaluated marketing campaign acceptance.
@@ -85,21 +83,18 @@ The project follows a structured analytics pipeline, from raw data preparation t
    - Identified trends and relationships within the dataset.
 
 3. **Customer Segmentation & Channel Analysis**
-
    - Compared Web, Catalog, and In-Store purchasing performance.
    - Analyzed website visit-to-purchase conversion.
-   - Applied customer segmentation using RFM analysis and/or K-Means clustering.
+   - Applied RFM analysis and/or K-Means clustering.
    - Developed customer segment profiles based on purchasing behaviour.
 
 4. **Interactive Dashboard Development**
-
    - Designed an interactive dashboard.
    - Implemented demographic filters and KPI cards.
    - Visualized campaign, product, channel, and customer segment performance.
    - Integrated analytical findings into an accessible interface.
 
 5. **Dashboard Testing & Business Insights**
-
    - Validated KPI calculations and dashboard filters.
    - Tested visualization accuracy and consistency.
    - Extracted actionable business insights.
@@ -107,23 +102,21 @@ The project follows a structured analytics pipeline, from raw data preparation t
 
 ## 📈 Key Performance Indicators (KPIs)
 
-The project focuses on the following marketing and customer analytics metrics.
-
-| KPI                            | Description                                                                                                                    |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Campaign Acceptance Rate       | Percentage of customers who accepted a marketing campaign.                                                                     |
-| Product Category Revenue Share | Contribution of each product category to total customer spending.                                                              |
-| Average Order Value (AOV)      | Average purchase value across customer transactions, using the available customer-level purchase data as the analytical basis. |
-| Deal Dependency                | Measures customer reliance on discounted purchases.                                                                            |
-| Complaint Rate                 | Percentage of customers who submitted complaints.                                                                              |
-| Web Conversion Rate            | Measures the conversion of website visits into web purchases using the available monthly engagement and purchasing measures.   |
-| Channel Performance            | Compares customer purchasing activity across Web, Catalog, and In-Store channels.                                              |
+| KPI | Description |
+|---|---|
+| Campaign Acceptance Rate | Percentage of customers who accepted a marketing campaign. |
+| Product Category Revenue Share | Contribution of each product category to total customer spending. |
+| Average Order Value (AOV) | Average purchase value based on the available purchasing data. |
+| Deal Dependency | Measures customer reliance on discounted purchases. |
+| Complaint Rate | Percentage of customers who submitted complaints. |
+| Web Conversion Rate | Measures website visit-to-purchase performance using available engagement and purchasing measures. |
+| Channel Performance | Compares purchasing activity across Web, Catalog, and In-Store channels. |
 
 ## 👥 Customer Segmentation
 
-Customer segmentation is used to identify groups of customers with similar purchasing characteristics and engagement patterns.
+Customer segmentation identifies groups of customers with similar purchasing characteristics and engagement patterns.
 
-The analysis applies RFM-based analysis and/or K-Means clustering to understand customer behaviour.
+The project applies RFM-based analysis and/or K-Means clustering to understand customer behaviour.
 
 The segmentation considers:
 
@@ -131,17 +124,17 @@ The segmentation considers:
 - **Frequency:** Customer purchasing activity.
 - **Monetary Value:** Customer spending behaviour.
 
-The resulting customer profiles help identify valuable customers, understand purchasing patterns, and support targeted marketing strategies.
+The resulting customer profiles help identify valuable customer groups, understand purchasing patterns, and support targeted marketing strategies.
 
 ## 🛒 Marketing Channel Analysis
 
 The project evaluates three major purchasing channels:
 
-| Channel     | Description                                         |
-| ----------- | --------------------------------------------------- |
-| 🌐 Web      | Purchases made through the company's website.       |
-| 📖 Catalog  | Purchases made using the company's product catalog. |
-| 🏬 In-Store | Purchases made directly at physical stores.         |
+| Channel | Description |
+|---|---|
+| 🌐 Web | Purchases made through the company's website. |
+| 📖 Catalog | Purchases made using the company's product catalog. |
+| 🏬 In-Store | Purchases made directly at physical stores. |
 
 Channel analysis focuses on purchase activity, customer engagement, and the relationship between website visits and web purchases.
 
@@ -161,15 +154,33 @@ The dashboard brings together the project's analytical results through interacti
 
 ## 🛠️ Technologies & Tools
 
-| Technology           | Purpose                                    |
-| -------------------- | ------------------------------------------ |
-| Python               | Data processing and analysis               |
-| Pandas & NumPy       | Data cleaning and manipulation             |
-| Matplotlib & Seaborn | Exploratory data visualization             |
-| Scikit-learn         | Customer segmentation and machine learning |
-| Streamlit / Power BI | Interactive dashboard development          |
-| Jupyter Notebook     | Analysis and experimentation               |
-| Git & GitHub         | Version control and collaboration          |
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and analysis |
+| Pandas & NumPy | Data cleaning and manipulation |
+| Matplotlib & Seaborn | Exploratory data visualization |
+| Scikit-learn | Customer segmentation and machine learning |
+| Streamlit / Power BI | Interactive dashboard development |
+| Jupyter Notebook | Analysis and experimentation |
+| Git & GitHub | Version control and collaboration |
+
+## 🔄 Overall System Architecture
+
+```mermaid
+flowchart TD
+    A["📂 Raw Customer Dataset"] --> B["Data Engineering & Preprocessing"]
+    B --> C["Cleaned Customer Dataset"]
+    C --> D["Exploratory Data Analysis"]
+    C --> E["KPI Modelling"]
+    C --> F["Customer Segmentation"]
+    C --> G["Marketing Channel Analysis"]
+    D --> H["Business Insights"]
+    E --> H
+    F --> H
+    G --> H
+    H --> I["📊 Interactive Dashboard"]
+    I --> J["Marketing Decisions"]
+```
 
 ## 📁 Repository Structure
 
@@ -205,11 +216,7 @@ Marketing-Analytics-Dashboard/
 └── .gitignore
 ```
 
-*The structure represents the logical organization of the project; individual filenames may vary depending on the final implementation.*
-
 ## 🚀 Getting Started
-
-Follow these steps to run the project locally.
 
 **1. Clone the repository**
 
@@ -249,24 +256,22 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**6. Launch the dashboard (Streamlit implementation)**
+**6. Run the dashboard**
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-Open the local URL displayed in your terminal to explore the dashboard.
-
 ## 💡 Business Value
 
-The project demonstrates how customer analytics can support smarter marketing decisions by:
+This project demonstrates how customer analytics can support smarter marketing decisions by:
 
 - Identifying high-value customer groups.
 - Understanding customer purchasing preferences.
 - Evaluating marketing campaign effectiveness.
-- Identifying the most effective purchasing channels.
+- Identifying effective purchasing channels.
 - Understanding customer engagement and discount dependency.
-- Supporting more targeted marketing strategies.
+- Supporting targeted marketing strategies.
 - Improving customer relationship and retention strategies.
 
 ## 👨‍💻 Contributors
@@ -283,4 +288,7 @@ Dataset attribution and usage are subject to the original dataset provider's ter
 
 ---
 
-\<p align="center">   \<b>Marketing Analytics Dashboard\</b>\<br/>   Turning Data into Decisions. Driving Smarter Marketing. \</p>
+<p align="center">
+  <strong>Marketing Analytics Dashboard</strong><br>
+  Turning Data into Decisions. Driving Smarter Marketing.
+</p>
