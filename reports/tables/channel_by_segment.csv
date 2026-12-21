@@ -1,0 +1,13 @@
+Segment,Channel,Customers,Purchases,Purchase_Share_pct,Customers_Using,Penetration_pct,Avg_Purchases_per_Customer
+High-Value Active,Web,426,2593,30.902157,425,99.765258,6.086854
+High-Value Active,Catalog,426,2119,25.253248,425,99.765258,4.974178
+High-Value Active,In-Store,426,3679,43.844595,424,99.530516,8.636150
+High-Value At Risk,Web,469,2729,30.318853,469,100.000000,5.818763
+High-Value At Risk,Catalog,469,2341,26.008221,469,100.000000,4.991471
+High-Value At Risk,In-Store,469,3931,43.672925,469,100.000000,8.381663
+Low-Value Active,Web,559,1482,37.059265,540,96.601073,2.651163
+Low-Value Active,Catalog,559,452,11.302826,301,53.846154,0.808587
+Low-Value Active,In-Store,559,2065,51.637909,556,99.463327,3.694097
+Low-Value Inactive,Web,564,1464,37.007078,546,96.808511,2.595745
+Low-Value Inactive,Catalog,564,432,10.920121,304,53.900709,0.765957
+Low-Value Inactive,In-Store,564,2060,52.072801,560,99.290780,3.652482
