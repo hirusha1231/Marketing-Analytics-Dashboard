@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Analytics-Marketing-orange" alt="Marketing Analytics">
   <img src="https://img.shields.io/badge/Dashboard-Interactive-FF4B4B?logo=streamlit&logoColor=white" alt="Interactive Dashboard">
   <img src="https://img.shields.io/badge/Machine%20Learning-Customer%20Segmentation-purple" alt="Customer Segmentation">
-  <img src="https://img.shields.io/badge/Project-Completed-success" alt="Project Completed">
+  <img src="https://img.shields.io/badge/Status-In%20Progress-yellow" alt="Project Status">
 </p>
 
 ---
@@ -20,7 +20,7 @@ The **Marketing Analytics Dashboard** is an interactive data analytics project d
 
 Using the **iFood Customer Personality Analysis Dataset**, this project explores customer demographics, purchasing behaviour, product preferences, marketing campaign effectiveness, and purchasing-channel performance.
 
-Through data engineering, exploratory data analysis, KPI modelling, customer segmentation, and interactive visualization, the project provides a comprehensive view of customer behaviour and marketing performance.
+Through data engineering, exploratory data analysis, KPI modelling, customer segmentation, and interactive visualization, the project aims to provide a comprehensive view of customer behaviour and marketing performance.
 
 **The main objective is to understand customer behaviour, evaluate marketing strategies, and support data-driven business decisions.**
 
@@ -38,119 +38,88 @@ Through data engineering, exploratory data analysis, KPI modelling, customer seg
 
 **Dataset:** iFood Customer Personality Analysis
 
-**File:** `ifood_df.csv`
-
-The dataset contains customer-level information covering demographics, household characteristics, purchasing behaviour, product spending, marketing campaign responses, and customer engagement.
-
-| Dataset Information | Details |
-|---|---|
-| Total Records | 2,205 customers |
-| Total Features | 39 |
-| Data Type | Structured Tabular Data |
-| Analysis Level | Customer-Level |
-| Primary Focus | Marketing and Customer Analytics |
+| Version | File | Records | Features | Notes |
+|---|---|---|---|---|
+| Raw | `data/raw/ifood_df.csv` | 2,205 | 39 | Original structured customer-level dataset (+ `data/raw/dictionary.png`) |
+| Cleaned | `data/processed/ifood_cleaned.csv` | 2,018 | 38 | Deduplicated, anomaly-free dataset with engineered KPI & filter columns |
 
 ### Feature Categories
 
 | Category | Features |
 |---|---|
-| Demographics | Age, Income, Marital Status, Education Level |
-| Household | Kidhome, Teenhome |
-| Product Spending | Wines, Fruits, Meat, Fish, Sweets, Gold |
-| Purchasing Behaviour | Deals, Web, Catalog, Store Purchases |
-| Customer Engagement | Web Visits, Recency |
-| Campaign Performance | AcceptedCmp1–AcceptedCmp5, Response |
-| Customer Feedback | Complain |
-| Engineered Features | Customer_Days, MntTotal, MntRegularProds, AcceptedCmpOverall |
+| Demographics | `Age`, `Income`, `Marital_Status`, `Education_Level` |
+| Household | `Kidhome`, `Teenhome`, `Total_Children` |
+| Product Spending | `MntWines`, `MntFruits`, `MntMeatProducts`, `MntFishProducts`, `MntSweetProducts`, `MntGoldProds` |
+| Purchasing Behaviour | `NumDealsPurchases`, `NumWebPurchases`, `NumCatalogPurchases`, `NumStorePurchases`, `Total_Purchases` |
+| Customer Engagement | `NumWebVisitsMonth`, `Recency`, `Web_Conversion` |
+| Campaign Performance | `AcceptedCmp1`–`AcceptedCmp5`, `Response`, `AcceptedCmpOverall`, `Total_Campaigns_Accepted` |
+| Customer Feedback | `Complain` |
+| Engineered & Filter Features | `Customer_ID`, `Customer_Days`, `MntTotal`, `MntRegularProds`, `Avg_Order_Value`, `Deal_Dependency`, `Age_Group`, `Income_Group` |
 
-## ⚙️ Project Workflow
+> **Team Convention:** In EDA and KPI analysis (`02_Exploratory_Data_Analysis.ipynb` and `03_KPI_Analysis.ipynb`), total customer spend is calculated across all six product categories **including `MntGoldProds`** (since the dataset's precomputed `MntTotal` excludes gold products).
 
-The project follows a structured analytics pipeline, from raw data preparation to business insight generation.
+## ⚙️ Project Progress & Workflow
 
-1. **Data Engineering & Preprocessing**
-   - Handled missing values and duplicate records.
-   - Identified and addressed invalid and negative values.
-   - Removed zero-variance features.
-   - Reconstructed demographic categories.
-   - Created additional customer-level KPI features.
-   - Prepared the cleaned dataset for analysis.
+| Stage | Status | Deliverable(s) |
+|---|---|---|
+| 1. Data Engineering & Preprocessing | ✅ Completed | `notebooks/01_Data_Preprocessing.ipynb`, `notebooks/01_data_preprocessing.py`, `data/processed/ifood_cleaned.csv` |
+| 2. Exploratory Data Analysis (EDA) | ✅ Completed | `notebooks/02_Exploratory_Data_Analysis.ipynb`, `reports/figures/eda_*.png`, `reports/tables/spend_by_*.csv` |
+| 3. KPI Modelling & Findings | ✅ Completed | `notebooks/03_KPI_Analysis.ipynb`, `reports/figures/kpi_*.png`, `reports/tables/kpi_*.csv`, `reports/KPI_Check_and_Findings.xlsx` |
+| 4. Customer Segmentation & Channel Analysis | 🚧 Planned | `notebooks/04_Customer_Segmentation.ipynb`, `notebooks/05_Channel_Analysis.ipynb` |
+| 5. Interactive Dashboard & Final Report | 🚧 Planned | `dashboard/app.py`, `reports/final_report.pdf`, `presentation/final_presentation.pptx` |
 
-2. **Exploratory Data Analysis & KPI Modelling**
-   - Explored demographic and customer spending distributions.
-   - Analyzed product category revenue contributions.
-   - Evaluated marketing campaign acceptance.
-   - Calculated key marketing and customer behaviour KPIs.
-   - Identified trends and relationships within the dataset.
+### Completed Pipeline Details
 
-3. **Customer Segmentation & Channel Analysis**
-   - Compared Web, Catalog, and In-Store purchasing performance.
-   - Analyzed website visit-to-purchase conversion.
-   - Applied RFM analysis and/or K-Means clustering.
-   - Developed customer segment profiles based on purchasing behaviour.
+1. **Data Engineering & Preprocessing (`01_Data_Preprocessing.ipynb` / `01_data_preprocessing.py`)**
+   - Removed **184 duplicate rows** (2,205 → 2,021).
+   - Removed **3 rows** containing negative anomalies in `MntRegularProds` (2,021 → 2,018).
+   - Dropped zero-variance columns (`Z_CostContact`, `Z_Revenue`).
+   - Reconstructed readable `Marital_Status` and `Education_Level` columns from one-hot encoded flags.
+   - Engineered `Customer_ID`, `Total_Purchases`, `Total_Campaigns_Accepted`, `Avg_Order_Value`, `Deal_Dependency`, `Web_Conversion`, `Total_Children`, `Age_Group`, and `Income_Group`.
 
-4. **Interactive Dashboard Development**
-   - Designed an interactive dashboard.
-   - Implemented demographic filters and KPI cards.
-   - Visualized campaign, product, channel, and customer segment performance.
-   - Integrated analytical findings into an accessible interface.
+2. **Exploratory Data Analysis (`02_Exploratory_Data_Analysis.ipynb`)**
+   - Analyzed demographic distributions, spending skewness, and income/household effects.
+   - Generated 5 EDA charts in `reports/figures/` and 5 demographic spend summary tables in `reports/tables/`.
 
-5. **Dashboard Testing & Business Insights**
-   - Validated KPI calculations and dashboard filters.
-   - Tested visualization accuracy and consistency.
-   - Extracted actionable business insights.
-   - Prepared the final presentation of findings.
+3. **KPI Modelling (`03_KPI_Analysis.ipynb`)**
+   - Evaluated overall and group-level marketing KPIs across Age, Income, Education, Marital Status, and Total Children.
+   - Exported 4 KPI charts in `reports/figures/`, 8 KPI tables in `reports/tables/`, and `reports/KPI_Check_and_Findings.xlsx`.
 
-## 📈 Key Performance Indicators (KPIs)
+## 📈 Key Performance Indicators & Findings
 
-| KPI | Description |
-|---|---|
-| Campaign Acceptance Rate | Percentage of customers who accepted a marketing campaign. |
-| Product Category Revenue Share | Contribution of each product category to total customer spending. |
-| Average Order Value (AOV) | Average purchase value based on the available purchasing data. |
-| Deal Dependency | Measures customer reliance on discounted purchases. |
-| Complaint Rate | Percentage of customers who submitted complaints. |
-| Web Conversion Rate | Measures website visit-to-purchase performance using available engagement and purchasing measures. |
-| Channel Performance | Compares purchasing activity across Web, Catalog, and In-Store channels. |
+### Overall KPI Summary (`n = 2,018` customers)
 
-## 👥 Customer Segmentation
+| KPI | Value | Definition |
+|---|---|---|
+| Accepted Any Campaign | **27.90%** | Customers who accepted at least one campaign (`Cmp1`–`Cmp5` or `Response`) |
+| Last Campaign Acceptance (`Response`) | **15.41%** | Customers who accepted the most recent campaign |
+| Estimated Average Order Value (AOV) | **48.41** | Total spend (including Gold) / total direct purchases (`Web + Catalog + Store`) |
+| Deal Dependency | **18.58%** | Discounted purchases / total direct purchases |
+| Complaint Rate | **0.94%** | Percentage of customers who submitted a complaint (19 customers) |
 
-Customer segmentation identifies groups of customers with similar purchasing characteristics and engagement patterns.
+### Highlight Insights from EDA & KPI Analysis
 
-The project applies RFM-based analysis and/or K-Means clustering to understand customer behaviour.
+- **Spending Concentration:** Mean spend is **608** vs. median **397.5**; the top 20% of customers account for **52.2%** of total spending.
+- **Income Drives Spend & Response:** Income correlates strongly with total spend (`r = 0.82`). High-income customers average **1,369.4** spend, **49.5%** overall campaign acceptance, **70.28** AOV, and only **7.18%** deal dependency (vs. **38.93%** for Low-income customers).
+- **Children Impact Spending & Web Behaviour:** Customers with no children average **1,121.8** spend and **45.94%** campaign acceptance, whereas households with 1–2 children spend substantially less (**473.4** and **248.7**), rely more on deals, and visit the website more frequently.
+- **Product Revenue Mix:** Wine (**50.47%**) and Meat (**27.35%**) generate **77.82%** of total revenue, followed by Gold (**7.16%**), Fish (**6.19%**), Sweets (**4.49%**), and Fruits (**4.34%**).
+- **Campaign Performance:** Acceptance across `Cmp1`–`Cmp5` ranged from **6.59%–7.68%**, except `Cmp2` (**1.29%**), before rising to **15.41%** in the latest campaign (`Response`).
 
-The segmentation considers:
+## 👥 Customer Segmentation *(Planned)*
+
+Customer segmentation will identify groups of customers with similar purchasing characteristics and engagement patterns using RFM-based analysis and/or K-Means clustering across:
 
 - **Recency:** How recently a customer made a purchase.
 - **Frequency:** Customer purchasing activity.
 - **Monetary Value:** Customer spending behaviour.
 
-The resulting customer profiles help identify valuable customer groups, understand purchasing patterns, and support targeted marketing strategies.
+## 🛒 Marketing Channel Analysis *(Planned)*
 
-## 🛒 Marketing Channel Analysis
+Channel analysis will compare **Web**, **Catalog**, and **In-Store** purchasing performance alongside website visit-to-purchase conversion.
 
-The project evaluates three major purchasing channels:
+## 🖥️ Interactive Dashboard *(Planned)*
 
-| Channel | Description |
-|---|---|
-| 🌐 Web | Purchases made through the company's website. |
-| 📖 Catalog | Purchases made using the company's product catalog. |
-| 🏬 In-Store | Purchases made directly at physical stores. |
-
-Channel analysis focuses on purchase activity, customer engagement, and the relationship between website visits and web purchases.
-
-## 🖥️ Interactive Dashboard
-
-The dashboard brings together the project's analytical results through interactive visualizations and customer-level filtering.
-
-**Dashboard components include:**
-
-- Customer demographic overview.
-- Overall marketing performance KPI cards.
-- Campaign acceptance analysis.
-- Product category spending and revenue distribution.
-- Purchasing channel comparison.
-- Customer segmentation and segment profiles.
-- Interactive demographic filters.
+The upcoming dashboard (`dashboard/app.py`) will bring together demographic filters, KPI cards, campaign acceptance views, product category breakdowns, channel comparisons, and customer segment profiles.
 
 ## 🛠️ Technologies & Tools
 
@@ -159,8 +128,8 @@ The dashboard brings together the project's analytical results through interacti
 | Python | Data processing and analysis |
 | Pandas & NumPy | Data cleaning and manipulation |
 | Matplotlib & Seaborn | Exploratory data visualization |
-| Scikit-learn | Customer segmentation and machine learning |
-| Streamlit / Power BI | Interactive dashboard development |
+| Scikit-learn | Customer segmentation and machine learning *(planned)* |
+| Streamlit / Power BI | Interactive dashboard development *(planned)* |
 | Jupyter Notebook | Analysis and experimentation |
 | Git & GitHub | Version control and collaboration |
 
@@ -172,13 +141,13 @@ flowchart TD
     B --> C["Cleaned Customer Dataset"]
     C --> D["Exploratory Data Analysis"]
     C --> E["KPI Modelling"]
-    C --> F["Customer Segmentation"]
-    C --> G["Marketing Channel Analysis"]
-    D --> H["Business Insights"]
+    C --> F["Customer Segmentation (Planned)"]
+    C --> G["Marketing Channel Analysis (Planned)"]
+    D --> H["Business Insights & Reports"]
     E --> H
     F --> H
     G --> H
-    H --> I["📊 Interactive Dashboard"]
+    H --> I["📊 Interactive Dashboard (Planned)"]
     I --> J["Marketing Decisions"]
 ```
 
@@ -189,31 +158,46 @@ Marketing-Analytics-Dashboard/
 │
 ├── data/
 │   ├── raw/
+│   │   ├── dictionary.png
 │   │   └── ifood_df.csv
-│   │
 │   └── processed/
 │       └── ifood_cleaned.csv
 │
 ├── notebooks/
 │   ├── 01_Data_Preprocessing.ipynb
+│   ├── 01_data_preprocessing.py
 │   ├── 02_Exploratory_Data_Analysis.ipynb
-│   ├── 03_KPI_Analysis.ipynb
-│   ├── 04_Customer_Segmentation.ipynb
-│   └── 05_Channel_Analysis.ipynb
-│
-├── dashboard/
-│   └── app.py
+│   └── 03_KPI_Analysis.ipynb
 │
 ├── reports/
 │   ├── figures/
-│   └── final_report.pdf
+│   │   ├── eda_correlations.png
+│   │   ├── eda_demographics.png
+│   │   ├── eda_income_vs_spend.png
+│   │   ├── eda_spend_by_group.png
+│   │   ├── eda_spend_distribution.png
+│   │   ├── kpi_acceptance_by_group.png
+│   │   ├── kpi_aov_deals_by_income.png
+│   │   ├── kpi_campaign_acceptance.png
+│   │   └── kpi_category_share.png
+│   ├── tables/
+│   │   ├── campaign_acceptance.csv
+│   │   ├── category_share.csv
+│   │   ├── kpi_by_Age_Group.csv
+│   │   ├── kpi_by_Education_Level.csv
+│   │   ├── kpi_by_Income_Group.csv
+│   │   ├── kpi_by_Marital_Status.csv
+│   │   ├── kpi_by_Total_Children.csv
+│   │   ├── kpi_overall.csv
+│   │   ├── spend_by_Age_Group.csv
+│   │   ├── spend_by_Education_Level.csv
+│   │   ├── spend_by_Income_Group.csv
+│   │   ├── spend_by_Marital_Status.csv
+│   │   └── spend_by_Total_Children.csv
+│   └── KPI_Check_and_Findings.xlsx
 │
-├── presentation/
-│   └── final_presentation.pptx
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ## 🚀 Getting Started
@@ -221,24 +205,17 @@ Marketing-Analytics-Dashboard/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/your-username/Marketing-Analytics-Dashboard.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
+git clone https://github.com/hirusha1231/Marketing-Analytics-Dashboard.git
 cd Marketing-Analytics-Dashboard
 ```
 
-**3. Create a virtual environment**
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv venv
 ```
 
-**4. Activate the virtual environment**
-
-Windows:
+Windows (PowerShell / CMD):
 
 ```bash
 venv\Scripts\activate
@@ -250,17 +227,27 @@ Linux / macOS:
 source venv/bin/activate
 ```
 
-**5. Install dependencies**
+**3. Install core dependencies**
 
 ```bash
-pip install -r requirements.txt
+pip install pandas numpy matplotlib seaborn jupyter
 ```
 
-**6. Run the dashboard**
+**4. Run preprocessing and analysis notebooks**
+
+To regenerate `data/processed/ifood_cleaned.csv`:
 
 ```bash
-streamlit run dashboard/app.py
+python notebooks/01_data_preprocessing.py
 ```
+
+To explore and re-run the analysis notebooks:
+
+```bash
+jupyter notebook
+```
+
+Open `notebooks/01_Data_Preprocessing.ipynb`, `notebooks/02_Exploratory_Data_Analysis.ipynb`, and `notebooks/03_KPI_Analysis.ipynb`.
 
 ## 💡 Business Value
 
@@ -276,9 +263,9 @@ This project demonstrates how customer analytics can support smarter marketing d
 
 ## 👨‍💻 Contributors
 
-This project was collaboratively developed by a team of four undergraduate students as a practical application of data science, customer analytics, and business intelligence.
+This project is collaboratively developed by a team of four undergraduate students as a practical application of data science, customer analytics, and business intelligence.
 
-Each team member contributed to different stages of the analytics pipeline, including data engineering, exploratory analysis, KPI modelling, customer segmentation, dashboard development, testing, and documentation.
+Each team member contributes to different stages of the analytics pipeline, including data engineering, exploratory analysis, KPI modelling, customer segmentation, dashboard development, testing, and documentation.
 
 ## 📜 License & Dataset Attribution
 
